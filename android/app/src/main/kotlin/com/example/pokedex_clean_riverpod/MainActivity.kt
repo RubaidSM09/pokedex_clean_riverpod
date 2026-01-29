@@ -1,0 +1,5 @@
+package com.example.pokedex_clean_riverpod
+
+import io.flutter.embedding.android.FlutterActivity
+
+class MainActivity : FlutterActivity()
