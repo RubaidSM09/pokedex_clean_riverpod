@@ -1,10 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:pokedex_clean_riverpod/core/env/env_provider.dart';
+import 'package:pokedex_clean_riverpod/core/env/env_reader.dart';
 import 'app/app.dart';
 
 void main() {
-  runApp(const ProviderScope(child: MyApp()));
+  final envConfig = EnvReader.config;
+
+  runApp(ProviderScope(
+    overrides: [
+      envConfigProvider.overrideWithValue(envConfig),
+    ],
+    child: const MyApp(),
+  ));
 }
 
 class MyApp extends StatelessWidget {
