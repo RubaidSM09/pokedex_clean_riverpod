@@ -1,18 +1,21 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:pokedex_clean_riverpod/core/env/env_provider.dart';
-import 'package:pokedex_clean_riverpod/core/env/env_reader.dart';
 import 'app/app.dart';
 
-void main() {
-  final envConfig = EnvReader.config;
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
 
-  runApp(ProviderScope(
-    overrides: [
-      envConfigProvider.overrideWithValue(envConfig),
-    ],
-    child: const MyApp(),
+  await dotenv.load(
+    fileName: const String.fromEnvironment(
+      'ENV_FILE',
+      defaultValue: 'assets/env/env.dev',
+    ),
+  );
+
+  runApp(const ProviderScope(
+    child: MyApp(),
   ));
 }
 

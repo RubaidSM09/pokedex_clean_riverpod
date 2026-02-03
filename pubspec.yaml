@@ -38,6 +38,8 @@ dependencies:
   flutter_screenutil: ^5.9.3
   flutter_svg: ^2.2.3
   google_fonts: ^8.0.0
+  flutter_dotenv: ^6.0.0
+  logger: ^2.6.2
 
 dev_dependencies:
   flutter_test:
@@ -67,6 +69,8 @@ flutter:
   #   - images/a_dot_ham.jpeg
 
   assets:
+    - assets/env/env.dev
+    - assets/env/env.prod
     - assets/images/splash_n_onboarding/
 
   # An image asset can refer to one or more resolution-specific "variants", see

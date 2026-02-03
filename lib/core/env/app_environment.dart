@@ -1,4 +1,0 @@
-enum AppEnvironment {
-  dev,
-  prod,
-}

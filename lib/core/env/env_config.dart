@@ -1,15 +1,13 @@
-import 'package:pokedex_clean_riverpod/core/env/app_environment.dart';
-
 class EnvConfig {
-  final AppEnvironment environment;
+  final String env;
   final String appName;
-  final String apiBaseUrl;
-  final bool enableLogging;
+  final String baseUrl;
+  final bool enableLogger;
 
   const EnvConfig({
-    required this.environment,
+    required this.env,
     required this.appName,
-    required this.apiBaseUrl,
-    required this.enableLogging,
+    required this.baseUrl,
+    required this.enableLogger,
   });
 }
